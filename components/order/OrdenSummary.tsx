@@ -1,5 +1,3 @@
-import React from 'react'
-
 export default function OrdenSummary() {
   return (
     <aside className="md:h-screen md:overflow-y-scroll

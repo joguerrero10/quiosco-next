@@ -1,5 +1,5 @@
-import OrderSidebar from "../components/order/OrderSidebar";
-import OrdenSummary from "../components/order/OrdenSummary"; 
+import OrderSidebar from "@/components/order/OrderSidebar";
+import OrdenSummary from "@/components/order/OrdenSummary"; 
 export default function RootLayout({
   children,
 }: Readonly<{

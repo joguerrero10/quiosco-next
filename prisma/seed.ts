@@ -1,6 +1,6 @@
-import "dotenv/config";
 import { PrismaNeon } from "@prisma/adapter-neon";
-import { PrismaClient } from "../app/generated/prisma/client";
+import "dotenv/config";
+import { PrismaClient } from "../src/generated/prisma/client";
 import { categories } from "./data/categories";
 import { products } from "./data/product";
 

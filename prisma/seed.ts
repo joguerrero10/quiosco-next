@@ -1,8 +1,12 @@
+import "dotenv/config";
+import { PrismaNeon } from "@prisma/adapter-neon";
+import { PrismaClient } from "../app/generated/prisma/client";
 import { categories } from "./data/categories";
-import { product } from "./data/product";
-import { PrismaClient } from "@/src/generated/prisma/client";
+import { products } from "./data/product";
 
-const prisma = new PrismaClient();
+// Neon serverless driver: connects over WebSockets (port 443) instead of TCP 5432
+const adapter = new PrismaNeon({ connectionString: process.env.DATABASE_URL! });
+const prisma = new PrismaClient({ adapter });
 
 async function main() {
   try {
@@ -10,11 +14,11 @@ async function main() {
       data: categories,
     });
     await prisma.product.createMany({
-      data: product,
+      data: products,
     });
-    console.log('====================================');
+    console.log("====================================");
     console.log("ejecutado correctamente");
-    console.log('====================================');
+    console.log("====================================");
   } catch (error) {
     console.log("====================================");
     console.log(error);
@@ -23,5 +27,11 @@ async function main() {
 }
 
 main()
-    .then()
-    .catch()
+  .then(async () => {
+    await prisma.$disconnect();
+  })
+  .catch(async (e) => {
+    console.log(e);
+    await prisma.$disconnect();
+    process.exit(1);
+  });

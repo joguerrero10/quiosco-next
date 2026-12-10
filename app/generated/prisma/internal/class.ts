@@ -23,7 +23,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "/home/joel-guerrero/Documentos/projects/quiosco-next/app/generated/prisma",
+      "value": "C:\\Users\\JG090574\\Desktop\\quiosco-next\\app\\generated\\prisma",
       "fromEnvVar": null
     },
     "config": {
@@ -32,12 +32,12 @@ const config: runtime.GetPrismaClientConfig = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-3.0.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/home/joel-guerrero/Documentos/projects/quiosco-next/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Users\\JG090574\\Desktop\\quiosco-next\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../../../prisma",

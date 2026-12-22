@@ -1,3 +1,4 @@
+import { Category } from "@/src/generated/prisma/client";
 import { prisma } from "@/src/lib/prisma";
 import CategoryIcon from "../ui/CategoryIcon";
 
@@ -10,7 +11,7 @@ export default async function OrderSidebar() {
   return (
     <aside className="md:w-72 md:h-screen bg-white">
       <nav className="mt-10">
-        {categories.map((category) => (
+        {categories.map((category: Category) => (
           <CategoryIcon key={category.id} category={category} />
         ))}
       </nav>

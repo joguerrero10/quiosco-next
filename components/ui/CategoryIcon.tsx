@@ -1,4 +1,4 @@
-import { Category } from "@/src/generated/prisma/client";
+import { Category } from "@prisma/client";
 
 type CategoryIconProps = {
   category: Category;
